@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You, Nisha!</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffe4e1, #ffb6c1, #ff69b4, #daa520, #ffd700);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Bursting fireworks/confetti animation */
+        @keyframes burst {
+            0% { transform: scale(0) rotate(0deg); opacity: 1; }
+            100% { transform: scale(3) rotate(360deg); opacity: 0; }
+        }
+
+        /* Floating hearts */
+        @keyframes floatHearts {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            animation: floatHearts 3s ease-in-out infinite;
+        }
+
+        .heart:nth-child(1) { left: 10%; top: 10%; animation-delay: 0s; }
+        .heart:nth-child(2) { left: 30%; top: 15%; animation-delay: 1s; }
+        .heart:nth-child(3) { left: 50%; top: 20%; animation-delay: 2s; }
+        .heart:nth-child(4) { left: 70%; top: 25%; animation-delay: 3s; }
+        .heart:nth-child(5) { left: 90%; top: 30%; animation-delay: 4s; }
+
+        header {
+            background: linear-gradient(to right, #ffd700, #daa520);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        h1, h2 {
+            font-family: 'Georgia', serif;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        #thanksMessage {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        #thanksLetter {
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .photos {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .photos img {
+            width: 200px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .photos img:hover {
+            transform: scale(1.05);
+        }
+
+        .romantic-line {
+            font-style: italic;
+            color: #ff1493;
+            margin-top: 10px;
+        }
+
+        #backBtn {
+            background: linear-gradient(to right, #ff69b4, #daa520);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease;
+        }
+
+        #backBtn:hover {
+            transform: scale(1.1);
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #666;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        /* Responsive for mobile */
+        @media (max-width: 600px) {
+            .photos img {
+                width: 150px;
+            }
+            header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts -->
+    <div class="heart">❤️</div>
+    <div class="heart">💕</div>
+    <div class="heart">❤️</div>
+    <div class="heart">💕</div>
+    <div class="heart">❤️</div>
+
+    <header>
+        <h1>Thank You, Nisha! 🎉💍</h1>
+        <p>"You said yes! Our forever begins now."</p>
+    </header>
+    
+    <section id="thanksMessage">
+        <h2>My Heartfelt Thanks</h2>
+        <div id="thanksLetter">
+            <p>My Love Nisha,</p>
+            <p>Thank you for saying yes! This moment is the happiest of my life. Your 'yes' means the world to me – it's the start of our eternal adventure together. I promise to love you fiercely, support your dreams, and create a life filled with joy, laughter, and endless romance.</p>
+            <p>Here's to us: partners in love, best friends forever, and soulmates for life. I can't wait to call you my wife.</p>
+            <p>With all my love and gratitude,</p>
+            <p>Ariz</p>
+        </div>
+        <p class="romantic-line">"The best thing to hold onto in life is each other." – Audrey Hepburn</p>
+    </section>
+    
+    <section>
+        <h2>Our Future Together</h2>
+        <div class="photos">
+            <img src="future1.jpg" alt="Our dream wedding">
+            <img src="future2.jpg" alt="Us on honeymoon">
+            <!-- Add more <img> tags for future-themed photos -->
+        </div>
+        <p class="romantic-line">"Together is a wonderful place to be." – Unknown</p>
+    </section>
+    
+    <button id="backBtn">🔙 Back to Our Journey</button>
+    
+    <footer>
+        <p>Made with endless ❤️ just for you, Nisha. "Love is not about how many days, months, or years you have been together. Love is about how much you love each other every single day." – Unknown</p>
+    </footer>
+    
+    <script>
+        // Back button: Return to marriage page
+        document.getElementById('backBtn').addEventListener('click', function() {
+            window.location.href = 'marriage.html';
+        });
+
+        // Auto-play confetti on load (simulated burst)
+        window.onload = function() {
+            for (let i = 0; i < 20; i++) {
+                const confetti = document.createElement('div');
+                confetti.textContent = '🎉';
+                confetti.style.position = 'absolute';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '0%';
+                confetti.style.fontSize = '2em';
+                confetti.style.animation = 'burst 2s ease-out forwards';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 2000);
+            }
+        };
+    </script>
+</body>
+</html>

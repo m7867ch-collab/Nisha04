@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Forever: Marriage</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #f8e8e8, #f0c0c0, #e0a0a0, #daa520, #ffd700);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Floating butterflies animation */
+        @keyframes flutter {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(5deg); }
+            50% { transform: translateY(0px) rotate(-5deg); }
+            75% { transform: translateY(-5px) rotate(3deg); }
+        }
+
+        .butterfly {
+            position: absolute;
+            font-size: 2em;
+            animation: flutter 4s ease-in-out infinite;
+        }
+
+        .butterfly:nth-child(1) { left: 15%; top: 20%; animation-delay: 0s; }
+        .butterfly:nth-child(2) { left: 35%; top: 30%; animation-delay: 1s; }
+        .butterfly:nth-child(3) { left: 55%; top: 25%; animation-delay: 2s; }
+        .butterfly:nth-child(4) { left: 75%; top: 35%; animation-delay: 3s; }
+
+        header {
+            background: linear-gradient(to right, #daa520, #ffd700);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        h1, h2 {
+            font-family: 'Georgia', serif;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        #weddingTimer {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        #proposal {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        #proposalLetter {
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .romantic-line {
+            font-style: italic;
+            color: #daa520;
+            margin-top: 10px;
+        }
+
+        #sayYesBtn {
+            background: linear-gradient(to right, #daa520, #ffd700);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease;
+        }
+
+        #sayYesBtn:hover {
+            transform: scale(1.1);
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #666;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        /* Responsive for mobile */
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating butterflies -->
+    <div class="butterfly">🦋</div>
+    <div class="butterfly">🦋</div>
+    <div class="butterfly">🦋</div>
+    <div class="butterfly">🦋</div>
+
+    <header>
+        <h1>Our Forever: Will You Marry Me, Nisha? 💍</h1>
+        <p>"Two souls, one heart, forever entwined."</p>
+    </header>
+    
+    <section id="weddingTimer">
+        <h2>Countdown to Our Wedding</h2>
+        <p>Our special day is coming soon...</p>
+        <p id="weddingCountdown">Days Until Wedding: Calculating...</p>
+        <p class="romantic-line">"Love is composed of a single soul inhabiting two bodies." – Aristotle</p>
+    </section>
+    
+    <section id="proposal">
+        <h2>My Marriage Proposal to You, Nisha</h2>
+        <div id="proposalLetter">
+            <p>My Dearest Nisha,</p>
+            <p>From the day we met, I knew you were the one. Your love has filled my life with joy, laughter, and endless happiness. Now, I want to make it official – to promise you my heart, my soul, and my forever.</p>
+            <p>Will you marry me? Let's build a life together, filled with adventures, dreams, and unbreakable love. I vow to cherish you, support you, and love you more with each passing day.</p>
+            <p>With all my love,</p>
+            <p>Ariz</p>
+        </div>
+        <p class="romantic-line">"To love is to share life together, to build special plans just for two." – Unknown</p>
+        <button id="sayYesBtn">💍 Say Yes! 💍</button>
+    </section>
+    
+    <footer>
+        <p>Made with endless ❤️ just for you, Nisha. "You are the poem I never knew how to write and this life is the story I have always wanted to tell." – Tyler Knott Gregson</p>
+    </footer>
+    
+    <script>
+        // Wedding countdown timer (placeholder: Dec 31, 2025 – change as needed)
+        function updateWeddingTimer() {
+            const weddingDate = new Date('2025-12-31');
+            const now = new Date();
+            const diffTime = weddingDate - now;
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            document.getElementById('weddingCountdown').textContent = `Days Until Wedding: ${diffDays > 0 ? diffDays : 'It\'s here!'}`;
+        }
+        updateWeddingTimer();
+        setInterval(updateWeddingTimer, 1000);
+
+        // Say Yes button: Redirect to thanks page
+        document.getElementById('sayYesBtn').addEventListener('click', function() {
+            window.location.href = 'thanks.html';
+        });
+    </script>
+</body>
+</html>

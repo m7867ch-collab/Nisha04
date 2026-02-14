@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forever Yours, Nisha</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffe6f2, #ffb6c1, #ff69b4, #ff1493, #daa520);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Falling rose petals animation on load */
+        @keyframes fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="%23ff1493"/></svg>') no-repeat center;
+            animation: fall 10s linear infinite;
+        }
+
+        .petal:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .petal:nth-child(2) { left: 20%; animation-delay: 2s; }
+        .petal:nth-child(3) { left: 30%; animation-delay: 4s; }
+        .petal:nth-child(4) { left: 40%; animation-delay: 6s; }
+        .petal:nth-child(5) { left: 50%; animation-delay: 8s; }
+
+        /* Pulsing heart in header */
+        header::after {
+            content: "💓";
+            font-size: 2em;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        header {
+            background: linear-gradient(to right, #ff1493, #ffb6c1, #daa520);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        h1, h2 {
+            font-family: 'Georgia', serif;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        #timer {
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .photos {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .photos img {
+            width: 200px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .photos img:hover {
+            transform: scale(1.05);
+        }
+
+        #message {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        #loveLetter {
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .romantic-line {
+            font-style: italic;
+            color: #ff1493;
+            margin-top: 10px;
+        }
+
+        #loveBtn {
+            background: linear-gradient(to right, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease;
+        }
+
+        #loveBtn:hover {
+            transform: scale(1.1);
+        }
+
+        #nextPageBtn {
+            background: linear-gradient(to right, #daa520, #ff1493);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease;
+        }
+
+        #nextPageBtn:hover {
+            transform: scale(1.1);
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #666;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        /* Burst animation for hearts */
+        @keyframes burst {
+            0% { transform: scale(0) rotate(0deg); opacity: 1; }
+            100% { transform: scale(2) rotate(360deg); opacity: 0; }
+        }
+
+        /* Responsive for mobile */
+        @media (max-width: 600px) {
+            .photos img {
+                width: 150px;
+            }
+            header {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Falling petals on load -->
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+
+    <header>
+        <h1>To My Beloved Nisha ❤️</h1>
+        <p>"In your eyes, I found my home." – A little corner of the internet just for us.</p>
+    </header>
+    
+    <section id="timer">
+        <h2>Our Journey</h2>
+        <p>We first met on July 10, 2015 – a day that changed everything.</p>
+        <p id="daysSince">Days Since We Met: Calculating...</p>
+        <p class="romantic-line">"Time flies when you're in love, but every second with you feels eternal."</p>
+    </section>
+    
+    <section id="gallery">
+        <h2>Our Cherished Memories</h2>
+        <div class="photos">
+            <img src="photo1.jpg" alt="Us smiling">
+            <img src="photo2.jpg" alt="Our first date">
+            <!-- Add more <img> tags for your photos -->
+        </div>
+        <p class="romantic-line">"Every picture tells a story of love that grows stronger with time."</p>
+    </section>
+    
+    <section id="message">
+        <h2>My Love Letter to You, Nisha</h2>
+        <div id="loveLetter">
+            <p>Dearest Nisha,</p>
+            <p>From the moment we met on that sunny July day in 2015, my world has been painted in colors I never knew existed. Your smile lights up my darkest days, and your laughter is the melody that fills my heart. You are my sunrise and my sunset, my calm in the storm, and the love that makes every moment worthwhile.</p>
+            <p>I cherish the way you see the world – with such kindness and grace. Together, we've built a love story that's more beautiful than any fairy tale. I promise to hold your hand through every adventure, to laugh with you in joy, and to stand by you in every challenge. You are my forever, my everything.</p>
+            <p>With all my love, always and forever,</p>
+            <p>Ariz</p>
+        </div>
+        <p class="romantic-line">"Love is not just looking at each other, it's looking in the same direction." – Antoine de Saint-Exupéry</p>
+        <button id="loveBtn">💖 Love Button 💖</button>
+        <br><br>
+        <a href="marriage.html"><button id="nextPageBtn">🌹 Our Forever: Marriage Page 🌹</button></a>
+    </section>
+    
+    <footer>
+        <p>Made with endless ❤️ just for you, Nisha. "You are the poem I never knew how to write and this life is the story I have always wanted to tell." – Tyler Knott Gregson</p>
+    </footer>
+    
+    <script>
+        // Timer for days since meeting
+        function updateTimer() {
+            const meetingDate = new Date('2015-07-10');
+            const now = new Date();
+            const diffTime = now - meetingDate;
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            document.getElementById('daysSince').textContent = `Days Since We Met: ${diffDays}`;
+        }
+        updateTimer();
+        setInterval(updateTimer, 1000);
+
+        // Love Button click: Bursting hearts animation and message
+        document.getElementById('loveBtn').addEventListener('click', function() {
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.textContent = '❤️';
+                heart.style.position = 'absolute';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = '50%';
+                heart.style.fontSize = '2em';
+                heart.style.animation = 'burst 1s ease-out forwards';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1000);
+            }
+            alert("Nisha, my love, you make my heart skip a beat every single day! 💕");
+        });
+    </script>
+</body>
+</html>
